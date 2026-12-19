@@ -134,7 +134,7 @@ status は遅延して評価する。使うのは行 3 と行 8〜11 だけで�
 - `.changeset/*.md` の削除（README.md を除く。stable のみ）
 - `.changeset/pre.json` の追加・変更・削除
 
-commit は `git commit --no-verify -m "chore: release vX.Y.Z"` で行う。`--no-verify` にする理由は、pre-commit hook（`.husky/pre-commit`、hook はこれだけ）が `.fallowrc.json` を再生成して `git add` するためである。許可リスト外のファイルが release commit に入る経路を閉じる。整形は段 2 で oxfmt を許可パスにかけて済ませる。
+commit は `git commit --no-verify -m "chore: release vX.Y.Z"` で行う。`--no-verify` にする理由は、pre-commit hook（`hk.pkl` の pre-commit、hook はこれだけ）が `.fallowrc.json` を再生成して `git add` するためである。許可リスト外のファイルが release commit に入る経路を閉じる。整形は段 2 で oxfmt を許可パスにかけて済ませる。
 
 push は `--atomic` で branch と tag をまとめて送る。bumpp は branch と `--tags` を別々に送り、local の tag をすべて送っていた。
 

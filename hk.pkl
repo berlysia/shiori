@@ -1,0 +1,18 @@
+// Git hooks run by hk (https://hk.jdx.dev). This repository's own configuration: berlysia/dotfiles
+// delivers a shared hk.pkl to repositories whose hooks only run oxfmt and oxlint, and this one also
+// regenerates the fallow boundary config.
+amends "hk:/Config.pkl"
+import "hk:/Builtins.pkl"
+
+steps {
+  // The boundary policy lists every command file, so regenerate it whenever commands are added,
+  // renamed or removed. CI's lint:boundaries still fails if a stale config gets through.
+  ["fallow-config"] {
+    fix = "node packages/shiori-cli/scripts/gen-fallow-config.mjs"
+    stage = List("packages/shiori-cli/.fallowrc.json")
+  }
+  ["oxfmt"] = (Builtins.oxfmt) {
+    prefix = List("pnpm", "exec")
+    depends = List("fallow-config")
+  }
+}
