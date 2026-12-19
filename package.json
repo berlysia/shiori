@@ -15,14 +15,12 @@
     "link:local": "pnpm --filter @berlysia/shiori run link:local",
     "unlink:local": "pnpm --filter @berlysia/shiori run unlink:local",
     "release": "node --experimental-strip-types scripts/release/release.ts",
-    "prepare": "husky"
+    "prepare": "git config --local --unset-all core.hooksPath || exit 0"
   },
   "devDependencies": {
     "@berlysia/shiori": "workspace:*",
     "@changesets/cli": "2.29.8",
     "@types/node": "26.6.2",
-    "husky": "9.1.7",
-    "lint-staged": "17.5.1",
     "oxfmt": "0.70.0",
     "oxlint": "1.85.0",
     "typescript": "7.0.2"

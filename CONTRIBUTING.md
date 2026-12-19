@@ -32,7 +32,8 @@ node --experimental-strip-types --test tests/parser.test.ts
 
 ## Pre-commit Hook
 
-This project uses husky + lint-staged. oxfmt runs automatically on staged files at commit time.
+This project uses [hk](https://github.com/jdx/hk) (`hk.pkl`). On commit it regenerates `packages/shiori-cli/.fallowrc.json` and runs oxfmt on staged files.
+Install the hooks once with `hk install --mise` (or globally via `hk install --global --mise` on Git 2.54+).
 
 ## Code Style
 
